@@ -46,7 +46,12 @@ export default async function BlogDetailPage({
 }: {
   params: { slug: string };
 }) {
-  let post = (await fetchBlogBySlug(params.slug)) as BlogDetail | null;
+  let post: BlogDetail | null = null;
+  try {
+    post = (await fetchBlogBySlug(params.slug)) as BlogDetail | null;
+  } catch (error) {
+    post = null;
+  }
   if (!post) {
     const fallback = getPostBySlug(params.slug);
     if (fallback) {

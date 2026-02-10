@@ -1,6 +1,11 @@
-import { Header } from "@/components/sections/Header";
-import { HeroSliderAuto, type AutoHeroSlide } from "@/components/sections/HeroSliderAuto";
-import { HeroSlider, type ExpandHeroPanel } from "@/components/sections/HeroSlider";
+import {
+  // HeroSliderAuto,
+  type AutoHeroSlide,
+} from "@/components/sections/HeroSliderAuto";
+import {
+  HeroSlider,
+  type ExpandHeroPanel,
+} from "@/components/sections/HeroSlider";
 import { fetchHeroSlides } from "@/lib/api";
 import { GlobalStatsSection } from "@/components/sections/GlobalStatsSection";
 import { WhyGiakaaSection } from "@/components/sections/WhyGiakaaSection";
@@ -15,7 +20,6 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { TechSection } from "@/components/sections/TechSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { Footer } from "@/components/sections/Footer";
 
 function mapAutoSlides(slides: any[]): AutoHeroSlide[] {
   return slides.map((slide) => ({
@@ -24,7 +28,7 @@ function mapAutoSlides(slides: any[]): AutoHeroSlide[] {
     description: slide.description || "",
     cta: slide.ctaText || "Learn more",
     imageUrl: slide.mediaUrl || "",
-    bgColor: ""
+    bgColor: "",
   }));
 }
 
@@ -36,7 +40,7 @@ function mapExpandPanels(slides: any[]): ExpandHeroPanel[] {
     cta: slide.ctaText || "Learn more",
     href: slide.ctaLink || "/contact",
     imageUrl: slide.mediaUrl || "",
-    bgColor: ""
+    bgColor: "",
   }));
 }
 
@@ -48,14 +52,15 @@ export default async function HomePage() {
     heroSlides = [];
   }
 
-  const autoSlides = heroSlides.length > 0 ? mapAutoSlides(heroSlides) : undefined;
-  const expandPanels = heroSlides.length > 0 ? mapExpandPanels(heroSlides) : undefined;
+  const autoSlides =
+    heroSlides.length > 0 ? mapAutoSlides(heroSlides) : undefined;
+  const expandPanels =
+    heroSlides.length > 0 ? mapExpandPanels(heroSlides) : undefined;
 
   return (
     <div className="min-h-screen bg-sand">
-      <Header />
       <main>
-        <HeroSliderAuto slides={autoSlides} />
+        {/* <HeroSliderAuto slides={autoSlides} /> */}
         <HeroSlider panels={expandPanels} />
         <GlobalStatsSection />
         <WhyGiakaaSection />
@@ -71,7 +76,6 @@ export default async function HomePage() {
         <NewsletterSection />
         <ContactSection />
       </main>
-      <Footer />
     </div>
   );
 }

@@ -23,7 +23,7 @@ const fallbackPanels: ExpandHeroPanel[] = [
       "We embed artificial intelligence at the core of every spatial solution we build.",
     cta: "Get Free AI Assessment",
     href: "/contact",
-    bgClass: "bg-[linear-gradient(120deg,#0c1f2e,#183a4f,#2e566a)]"
+    bgClass: "bg-[linear-gradient(120deg,#0c1f2e,#183a4f,#2e566a)]",
   },
   {
     label: "Services",
@@ -32,7 +32,7 @@ const fallbackPanels: ExpandHeroPanel[] = [
       "From strategy to execution, we orchestrate experiences that elevate your brand environments.",
     cta: "Explore Services",
     href: "/services",
-    bgClass: "bg-[linear-gradient(140deg,#2b2f3a,#4a4340,#6e5442)]"
+    bgClass: "bg-[linear-gradient(140deg,#2b2f3a,#4a4340,#6e5442)]",
   },
   {
     label: "Industries",
@@ -41,7 +41,7 @@ const fallbackPanels: ExpandHeroPanel[] = [
       "Hospitality, workplace, and retail partners seeking experiential advantage at scale.",
     cta: "View Industries",
     href: "/industries",
-    bgClass: "bg-[linear-gradient(135deg,#2c3b3e,#33484b,#3f5b5e)]"
+    bgClass: "bg-[linear-gradient(135deg,#2c3b3e,#33484b,#3f5b5e)]",
   },
   {
     label: "Solutions",
@@ -50,8 +50,8 @@ const fallbackPanels: ExpandHeroPanel[] = [
       "From concept to delivery, we power the full interior transformation journey.",
     cta: "Explore Solutions",
     href: "/solutions",
-    bgClass: "bg-[linear-gradient(135deg,#1b1a1f,#2c2626,#5a4636)]"
-  }
+    bgClass: "bg-[linear-gradient(135deg,#1b1a1f,#2c2626,#5a4636)]",
+  },
 ];
 
 type HeroSliderProps = {
@@ -67,12 +67,15 @@ export function HeroSlider({ panels }: HeroSliderProps) {
       <div className="flex h-full w-full flex-col gap-2 overflow-hidden rounded-2xl md:h-[620px] md:flex-row">
         {items.map((panel, index) => {
           const isActive = activeIndex === index;
+          const labelText = isActive
+            ? panel.label
+            : panel.label.split(" ").slice(0, 1).join(" ");
           const inlineStyle =
             panel.imageUrl || panel.bgColor
               ? {
                   backgroundImage: panel.imageUrl
                     ? `linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.65)), url(${panel.imageUrl})`
-                    : panel.bgColor
+                    : panel.bgColor,
                 }
               : undefined;
 
@@ -95,13 +98,15 @@ export function HeroSlider({ panels }: HeroSliderProps) {
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-transparent" />
 
               <div className="relative flex h-full w-full flex-col justify-between p-6 md:p-10">
-                <div className="flex justify-between">
+                <div
+                  className={`flex ${isActive ? "justify-between" : "justify-center"} ${isActive ? "" : "pt-2"}`}
+                >
                   <span
-                    className={`rounded-full bg-black/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white md:text-xs ${
-                      isActive ? "" : "md:rotate-90 md:origin-top-left"
+                    className={`rounded-full bg-black/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-white md:text-xs text-center ${
+                      isActive ? "" : "md:rotate-90 md:origin-center"
                     }`}
                   >
-                    {panel.label}
+                    {labelText}
                   </span>
                 </div>
 
@@ -128,7 +133,7 @@ export function HeroSlider({ panels }: HeroSliderProps) {
                 </div>
 
                 {!isActive && (
-                  <div className="self-end">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white">
                       <Plus className="h-4 w-4" />
                     </span>

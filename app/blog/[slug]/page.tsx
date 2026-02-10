@@ -20,13 +20,13 @@ export async function generateStaticParams() {
 }
 
 export function generateMetadata({
-  params
+  params,
 }: {
   params: { slug: string };
 }): Metadata {
   return {
     title: `${params.slug} | Giakaa Journal`,
-    description: "Giakaa journal article."
+    description: "Giakaa journal article.",
   };
 }
 
@@ -42,7 +42,7 @@ type BlogDetail = {
 };
 
 export default async function BlogDetailPage({
-  params
+  params,
 }: {
   params: { slug: string };
 }) {
@@ -58,7 +58,7 @@ export default async function BlogDetailPage({
         createdAt: fallback.date,
         author: fallback.author,
         readTime: fallback.readTime,
-        category: fallback.category
+        category: fallback.category,
       };
     }
   }
@@ -69,7 +69,6 @@ export default async function BlogDetailPage({
 
   return (
     <div className="min-h-screen bg-sand">
-      <Header />
       <main className="section-padding">
         <div className="container-max space-y-10">
           <div className="space-y-4">
@@ -91,9 +90,7 @@ export default async function BlogDetailPage({
             <p className="text-sm uppercase tracking-[0.3em] text-ink/40">
               Studio perspective
             </p>
-            <p className="mt-4 text-2xl font-display text-ink">
-              {post.title}
-            </p>
+            <p className="mt-4 text-2xl font-display text-ink">{post.title}</p>
             <div className="mt-8 space-y-6 text-base text-ink/75">
               {post.content.split("\n").map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
@@ -102,7 +99,6 @@ export default async function BlogDetailPage({
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

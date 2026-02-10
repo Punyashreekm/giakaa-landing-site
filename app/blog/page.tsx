@@ -6,7 +6,8 @@ import { blogPosts } from "@/lib/blog-data";
 
 export const metadata = {
   title: "Giakaa Journal",
-  description: "Studio insights on interiors, materials, and hospitality design."
+  description:
+    "Studio insights on interiors, materials, and hospitality design.",
 };
 
 type BlogListItem = {
@@ -40,12 +41,11 @@ export default async function BlogListingPage() {
       status: "published",
       createdAt: post.date,
       readTime: post.readTime,
-      category: post.category
+      category: post.category,
     }));
   }
   return (
     <div className="min-h-screen bg-sand">
-      <Header />
       <main className="section-padding">
         <div className="container-max space-y-12">
           <div className="space-y-4">
@@ -89,7 +89,6 @@ export default async function BlogListingPage() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

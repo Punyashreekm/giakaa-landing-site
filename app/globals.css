@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  @apply bg-sand text-ink font-sans antialiased;
+}
+
+.bg-grain {
+  background-size: 6px 6px;
+}
+
+.section-padding {
+  @apply px-6 py-16 md:px-12 lg:px-20;
+}
+
+.container-max {
+  @apply mx-auto w-full max-w-6xl;
+}
